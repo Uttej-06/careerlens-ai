@@ -22,6 +22,8 @@ Model failure is visible. There is no hidden substitution of keywords for infere
 
 Uploading a resume immediately extracts text, displays its filename and rule review, and starts the six-question model section retrieval. A **Load MiniLM** control also checks readiness independently. The loaded indicator requires a successful embedding; failed downloads expose **Retry model loading**. Editing a resume, job, skill selection, or weights clears previous results. Job Matcher can extract and analyze the current description in one click.
 
+Job forms start empty. Both title and description are required; examples load only when chosen. Job Comparison requires **two to five added roles** and blocks unfinished drafts. The [options audit](docs/OPTIONS_AUDIT.md) lists the tested controls and remaining limitations.
+
 ![Live model analysis with score components and retrieved evidence](assets/screenshots/live-model-match.png)
 
 ## Features
@@ -126,6 +128,8 @@ cd ..
 `scripts/public_browser_check.py` tests uploads, **actual model inference**, reports, comparison, deletion, and mobile layout in Chrome. Set `CAREERLENS_PUBLIC_URL` to test the deployed site. It does not mock inference. Results appear in the engineering report; coverage is not NLP accuracy.
 
 `scripts/public_regression_check.py` also tests stale edits, malformed replacement uploads, persistent filenames, manual skill corrections, download failure/retry, and real inference with external model/CDN hosts blocked.
+
+`scripts/public_options_audit.py` covers all eight workspaces, form validation, comparison limits/ties, gap filters, progress, exports, storage failures, cancellation, and mobile navigation. All three Chrome journeys run in the Pages workflow before deployment.
 
 ## Privacy and limitations
 

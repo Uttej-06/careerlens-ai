@@ -60,6 +60,7 @@ with sync_playwright() as p:
     page.screenshot(path=str(SCREENSHOTS / f"{TAG}-resume.png"), full_page=True)
 
     nav("Job Matcher")
+    page.get_by_role("button", name="Load example job", exact=True).click()
     page.get_by_role("button", name="Analyze with MiniLM", exact=True).click()
     start = time.monotonic()
     try:

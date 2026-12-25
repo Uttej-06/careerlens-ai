@@ -1,7 +1,7 @@
 import catalog from '../../data/skills_taxonomy.json' with { type: 'json' };
 
 export { catalog };
-export const VERSION = '2.1.0-browser';
+export const VERSION = '2.2.0-browser';
 export const WEIGHTS = { required: .4, preferred: .15, semantic: .2, projects: .15, education: .1 };
 export const MODEL = { id: 'Xenova/all-MiniLM-L6-v2', revision: '751bff37182d3f1213fa05d7196b954e230abad9', dimensions: 384, dtype: 'q8' };
 const escapeRE = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -19,8 +19,8 @@ const HEADINGS = {
 };
 
 export function validateText(text, label='Resume', max=30000) {
-  const clean = String(text).replace(/\0/g,'').trim();
-  if (!/[\p{L}\p{N}]/u.test(clean)) throw new Error(`${label} is empty. Enter selectable text.`);
+  const clean = (typeof text==='string'?text:'').replace(/\0/g,'').trim();
+  if (!/\p{L}/u.test(clean)) throw new Error(`${label} is empty or has no readable words. Enter selectable text.`);
   if (clean.length > max) throw new Error(`${label} exceeds ${max.toLocaleString()} characters. Shorten it to fit the browser's resource budget.`);
   return clean;
 }
@@ -66,7 +66,7 @@ export function parseResume(input) {
   const first=(blocks.header || '').split('\n')[0];
   const name=/^[\p{L}]+(?:[ .'-]+[\p{L}]+){1,4}$/u.test(first) && !/^(curriculum vitae|software engineer)$/i.test(first) ? first : null;
   const source=Object.entries(blocks).filter(([key])=>['skills','projects','experience','certifications','achievements','summary'].includes(key));
-  const headerEvidence=(blocks.header||'').split('\n').filter(line=>line!==first);
+  const headerEvidence=(blocks.header||'').split('\n').filter(line=>line!==first||!name);
   const technical=sanitizeEvidence([...headerEvidence,...source.map(([,v])=>v)].join('\n'));
   return { text, name, email:text.match(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/g)||[], sections:blocks, skills:extractSkills(technical), technical, degrees:degrees(blocks.education||''),
     projects:blocks.projects||'', experience:blocks.experience||'', education:blocks.education||'',
@@ -147,10 +147,16 @@ export function semanticEvidence(resumeChunks,jobChunks,vectors) {
   return {score:evidence.reduce((sum,e)=>sum+Math.max(0,e.cosine),0)/evidence.length,evidence};
 }
 
+export function validateWeights(weights) {
+  if(!weights||Object.keys(weights).length!==Object.keys(WEIGHTS).length||Object.keys(WEIGHTS).some(key=>!Number.isFinite(weights[key])||weights[key]<0||weights[key]>1))throw new Error('Each scoring weight must be a number between 0 and 100%.');
+  if(!Object.values(weights).some(n=>n>0))throw new Error('Set at least one scoring weight above 0%.');
+  return weights;
+}
+
 export function weightedScore(components,weights=WEIGHTS) {
+  validateWeights(weights);
   const active=Object.keys(weights).filter(k=>components[k]!==null);
-  if(Object.values(weights).some(n=>!Number.isFinite(n)||n<0)||!Object.values(weights).some(n=>n>0))throw new Error('Invalid scoring weights.');
-  if(Object.values(components).some(n=>n!==null&&(!Number.isFinite(n)||n<0||n>1)))throw new Error('Invalid component score.');
+  if(Object.keys(WEIGHTS).some(key=>components[key]!==null&&(!Number.isFinite(components[key])||components[key]<0||components[key]>1)))throw new Error('Invalid component score.');
   const total=active.reduce((s,k)=>s+weights[k],0);
   const effective=Object.fromEntries(Object.keys(weights).map(k=>[k,total&&active.includes(k)?weights[k]/total:0]));
   return {score:total?Math.round(1000*Object.keys(weights).reduce((s,k)=>s+(components[k]||0)*effective[k],0))/10:null,effective};
@@ -180,7 +186,18 @@ export function roadmap(gaps,days=7) {
   const sorted=gaps.filter(g=>g.priority!=='Maintain').sort((a,b)=>rank[a.priority]-rank[b.priority]||a.skill.localeCompare(b.skill));
   if(!sorted.length)return [];
   const selected=sorted.slice(0,days);
-  return Array.from({length:days},(_,i)=>{const gap=selected[i%selected.length];return {day:i+1,skill:gap.skill,priority:gap.priority,task:`Review ${gap.topics.slice(0,2).join(', ')}. ${gap.exercise}`,deliverable:'Working example, a boundary-case test, and an honest resume statement.',timebox:'45–90 minutes'};});
+  return Array.from({length:days},(_,i)=>{
+    const gap=selected[i%selected.length],cycle=Math.floor(i/selected.length);
+    const stages=[
+      [`Review ${gap.topics.slice(0,2).join(', ')}. ${gap.exercise}`,'Working example and notes explaining the concepts.'],
+      [`Test the ${gap.skill} example with normal, boundary, and invalid inputs.`,'Repeatable tests and a short explanation of failures fixed.'],
+      [`Integrate ${gap.skill} into a small project and document its role.`,'A working integration with a README and setup instructions.'],
+      [`Review tradeoffs in your ${gap.skill} solution and improve one weak area.`,'Before/after evidence and an honest resume bullet.'],
+      [`Explain your ${gap.skill} work aloud and answer follow-up questions.`,'A two-minute walkthrough and a list of remaining questions.'],
+    ];
+    const [task,deliverable]=stages[Math.min(cycle,stages.length-1)];
+    return {day:i+1,skill:gap.skill,priority:gap.priority,task,deliverable,timebox:'45–90 minutes'};
+  });
 }
 
 export function projectOptions(gaps,existing='') {

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { extractSkills,parseResume,reviewResume,parseJob,correctJob,matchResume,weightedScore,cosine,semanticEvidence,chunks,roadmap,gapsFor,MODEL,WEIGHTS } from '../src/engine.js';
+import { extractSkills,parseResume,reviewResume,parseJob,correctJob,matchResume,weightedScore,validateWeights,cosine,semanticEvidence,chunks,roadmap,gapsFor,MODEL,WEIGHTS } from '../src/engine.js';
 
 const resumeText=readFileSync(new URL('../../data/sample_resumes/student.txt',import.meta.url),'utf8');
 const jobText=readFileSync(new URL('../../data/sample_jobs/backend.txt',import.meta.url),'utf8');
@@ -74,6 +74,9 @@ test('common resume headings and introductory technical evidence survive parsing
   assert.ok(parsed.experience.includes('Tested'));
   assert.deepEqual(parsed.degrees,['bachelor']);
   assert.ok(!parsed.technical.includes('taylor@example.test'));
+  const unheaded=parseResume('Built Python services with SQL and documented boundary tests.');
+  assert.ok(unheaded.technical.includes('Built Python services'));
+  assert.ok(unheaded.skills.Python);
 });
 
 test('inline required and preferred clauses stay separate',()=>{
@@ -89,4 +92,18 @@ test('bullet feedback identifies concrete edits and repeated statements',()=>{
   assert.equal(result.bulletFeedback.length,2);
   assert.ok(result.bulletFeedback[0].reasons.some(r=>r.includes('technical task')));
   assert.equal(result.checks.find(c=>c.name==='Distinct statements').passed,false);
+});
+
+test('invalid numeric weights cannot be normalized into a plausible score',()=>{
+  for(const value of [-.1,1.1,NaN,Infinity,undefined])assert.throws(()=>validateWeights({...WEIGHTS,required:value}),/between 0 and 100/);
+  assert.throws(()=>validateWeights(Object.fromEntries(Object.keys(WEIGHTS).map(k=>[k,0]))),/at least one/);
+  assert.throws(()=>weightedScore({required:1}),/component/);
+  assert.doesNotThrow(()=>validateWeights({...WEIGHTS,required:.125}));
+});
+test('longer roadmap revisits the gap through testing and integration',()=>{
+  const gaps=gapsFor(matchResume(resume,job),job),plan=roadmap(gaps,30);
+  const tasks=plan.filter(day=>day.skill==='REST APIs').map(day=>day.task);
+  assert.ok(new Set(tasks).size>=3);
+  assert.ok(tasks.some(task=>task.includes('boundary')));
+  assert.ok(tasks.some(task=>task.includes('Integrate')));
 });

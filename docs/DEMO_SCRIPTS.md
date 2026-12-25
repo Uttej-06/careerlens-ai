@@ -8,7 +8,7 @@ Prepare: open the verified public app, pre-load the model once, use only `data/s
 |---|---|
 | 0:00–0:35 | Open Dashboard. “CareerLens helps students see what their resumes demonstrate for a specific role. These metrics come from the session; there are no invented placement statistics.” |
 | 0:35–1:20 | Open Resume Analyzer, upload the synthetic PDF, extract, review the text, and analyze. Show tentative structured fields and skill list. “Extraction does not invent missing facts. Projects can satisfy the experience check.” |
-| 1:20–2:20 | Open Job Matcher, extract the prefilled backend example, review required/preferred lists, choose Analyze with MiniLM and show the nearest source passages. Show missing REST API evidence and component weights. “The score is coverage and relevance, not hiring probability. Missing inputs are marked unavailable.” |
+| 1:20–2:20 | Open Job Matcher, choose Load example job, review required/preferred lists, choose Analyze with MiniLM and show the nearest source passages. Show missing REST API evidence and component weights. “The score is coverage and relevance, not hiring probability. Missing inputs are marked unavailable.” |
 | 2:20–3:05 | Open source evidence and Skill Gap Analysis. Contrast a bare Testing mention with contextual Python/SQL evidence. “A missing mention is not proof the student lacks the skill.” |
 | 3:05–3:45 | Open Learning Roadmap, switch 7/30 days, show practice tasks and a project extension. “These suggestions are generated from the current gaps; they do not claim any course was completed.” |
 | 3:45–4:20 | Open Job Comparison, load four fictional jobs, compare. Explain top role using required/project coverage, and point out sparse requirements can affect ranking. |

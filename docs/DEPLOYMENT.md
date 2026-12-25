@@ -32,7 +32,7 @@ Review author identity, staged paths, samples/screenshots, and documents. Exclud
 
 1. Create/push `Uttej-06/careerlens-ai`, public, branch `main`.
 2. Enable Pages with GitHub Actions as the build source.
-3. `.github/workflows/pages.yml` installs Node 24 dependencies, tests, builds, and deploys `web/dist`.
+3. `.github/workflows/pages.yml` installs Node 24 dependencies, tests, builds, runs all three Chrome journeys on a production preview, and deploys `web/dist` only after they pass.
 4. Read the actual URL from the Pages API/deployment. Verify it in a fresh browser before calling the release complete.
 5. If first-time email verification or organization policy blocks Pages, complete that requirement through GitHub; do not fabricate success.
 
@@ -46,11 +46,14 @@ Vite base path is `/careerlens-ai/`. A repository rename requires updating it.
 $env:CAREERLENS_PUBLIC_URL = '<actual Pages URL>'
 .\.venv\Scripts\python.exe scripts/public_browser_check.py
 .\.venv\Scripts\python.exe scripts/public_regression_check.py
+.\.venv\Scripts\python.exe scripts/public_options_audit.py
 ```
 
 Actual Chrome uploads synthetic PDF/DOCX/TXT, runs real MiniLM inference, downloads/opens a PDF, compares four roles with the model, retrieves six section-review passages, saves/deletes history, and checks a 390px screen. It records results and network hosts under ignored artifacts.
 
 The regression journey blocks external model/CDN domains while loading real local embeddings, checks automatic upload results and retained filenames, invalidates stale resume/job/skill results, and exercises blocked model assets followed by a successful retry.
+
+The options audit covers every workspace, empty and partial forms, invalid files and weights, comparison limits and ties, selected-duration PDF/CSV exports, progress controls, storage corruption/full-storage errors, cancellation, and mobile navigation. CI retains its JSON verification artifacts for seven days.
 
 ## Costs, privacy, and limits
 

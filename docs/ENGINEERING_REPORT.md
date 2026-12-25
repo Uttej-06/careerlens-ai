@@ -17,6 +17,12 @@ The model's original authors retain pretraining credit. This project integrates 
 
 ## Tests and verification
 
+### December 25 strict audit of every public workspace
+
+Release 2.2 addresses the follow-up report of comparisons proceeding without complete fields. It removes implicit job examples, requires title/description and two-to-five added roles, preserves unfinished drafts, rejects duplicates/invalid weights, and handles ties/unavailable scores honestly. It also hardens history parsing, adds file-read cancellation, distinguishes missing requirements from no gaps, progresses roadmap practice across cycles, and exports the selected roadmap duration.
+
+The [options audit](OPTIONS_AUDIT.md) inventories the controls, reproduced defects, test evidence, and limits. Local results: **22 JavaScript tests**, **57 Python tests**, **97% Python core statement coverage**, all three Chrome journeys, Ruff, production build, and zero npm audit vulnerabilities. Browser journeys now gate Pages publication. Live re-verification follows deployment.
+
 ### December 25 follow-up: upload, matching state, and model loading
 
 The user reported missing uploaded-resume feedback, an unloaded-model indicator, and unsatisfactory matching. Chrome reproduction confirmed that the original happy-path model inference worked, but the UI reset the file picker, deferred results until another click, and could retain stale results after input changes. The user's own resume was not available for diagnosis.

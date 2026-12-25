@@ -27,7 +27,7 @@ with sync_playwright() as p:
     blocked = []
     context.route("**/*", lambda route: (
         (blocked.append(route.request.url), route.abort())
-        if any(host in urlsplit(route.request.url).hostname.lower()
+        if any(host in (urlsplit(route.request.url).hostname or "").lower()
                for host in ["huggingface.co", "jsdelivr.net"])
         else route.continue_()
     ))
@@ -67,6 +67,7 @@ with sync_playwright() as p:
     )
     expect(page.locator("#resume-analysis")).to_be_hidden()
     nav("Job Matcher")  # Applies the current edited resume, without a hidden extra review step.
+    page.get_by_label("Job title", exact=True).fill("SQL Intern")
     page.get_by_label("Job description", exact=True).fill("Required skills: SQL")
     page.get_by_role("button", name="Use rules only", exact=True).click()
     expect(page.get_by_role("alert")).to_contain_text("Rules-only analysis completed")
