@@ -28,6 +28,15 @@ with sync_playwright() as p:
     page = context.new_page()
     errors, posts, hosts = [], [], set()
     page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("requestfailed", lambda request: print(
+        f"Failed browser request: {request.url}: {request.failure}", flush=True
+    ))
+    page.on("response", lambda response: print(
+        f"HTTP {response.status}: {response.url}", flush=True
+    ) if response.status >= 400 else None)
+    page.on("console", lambda message: print(
+        f"Browser {message.type}: {message.text}", flush=True
+    ) if message.type in {"error", "warning"} else None)
     page.on(
         "request",
         lambda request: (
@@ -52,7 +61,12 @@ with sync_playwright() as p:
         expect(page.get_by_label("Review or paste resume text")).to_have_value(
             __import__("re").compile("Alex Example")
         )
-        expect(page.get_by_role("alert")).to_contain_text("Model-based section retrieval completed", timeout=245000)
+        page.wait_for_function("""() => {
+            const alert = document.querySelector('[role="alert"]');
+            return alert?.textContent.includes('Model-based section retrieval completed')
+                || alert?.classList.contains('error');
+        }""", timeout=245000)
+        expect(page.get_by_role("alert")).to_contain_text("Model-based section retrieval completed")
         expect(page.get_by_text("9 of 9", exact=True)).to_be_visible()
         expect(page.get_by_role("heading", name="Your next improvements")).to_be_visible()
         expect(page.locator(".evidence")).to_have_count(6)
