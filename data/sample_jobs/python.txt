@@ -1,0 +1,6 @@
+Python Developer Intern
+Required skills:
+Python, SQL, Git
+B.Tech or bachelor's degree; current students eligible.
+Preferred skills:
+Flask, Testing

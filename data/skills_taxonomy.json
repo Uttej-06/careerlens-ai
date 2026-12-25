@@ -1,0 +1,604 @@
+{
+  "Python": {
+    "category": "Programming languages",
+    "aliases": [
+      "python3"
+    ],
+    "topics": [
+      "collections",
+      "functions",
+      "exceptions",
+      "testing"
+    ],
+    "exercise": "Build a small Python example covering collections; add a boundary-case test and explain the result."
+  },
+  "Java": {
+    "category": "Programming languages",
+    "aliases": [],
+    "topics": [
+      "collections",
+      "generics",
+      "JVM",
+      "testing"
+    ],
+    "exercise": "Build a small Java example covering collections; add a boundary-case test and explain the result."
+  },
+  "JavaScript": {
+    "category": "Programming languages",
+    "aliases": [
+      "JS",
+      "ECMAScript"
+    ],
+    "topics": [
+      "closures",
+      "promises",
+      "async/await",
+      "modules"
+    ],
+    "exercise": "Build a small JavaScript example covering closures; add a boundary-case test and explain the result."
+  },
+  "TypeScript": {
+    "category": "Programming languages",
+    "aliases": [
+      "TS"
+    ],
+    "topics": [
+      "types",
+      "interfaces",
+      "generics",
+      "narrowing"
+    ],
+    "exercise": "Build a small TypeScript example covering types; add a boundary-case test and explain the result."
+  },
+  "C++": {
+    "category": "Programming languages",
+    "aliases": [
+      "cpp"
+    ],
+    "topics": [
+      "STL",
+      "RAII",
+      "pointers",
+      "complexity"
+    ],
+    "exercise": "Build a small C++ example covering STL; add a boundary-case test and explain the result."
+  },
+  "C": {
+    "category": "Programming languages",
+    "aliases": [],
+    "topics": [
+      "pointers",
+      "memory management",
+      "compilation"
+    ],
+    "exercise": "Build a small C example covering pointers; add a boundary-case test and explain the result."
+  },
+  "C#": {
+    "category": "Programming languages",
+    "aliases": [
+      "csharp"
+    ],
+    "topics": [
+      "LINQ",
+      "collections",
+      "async",
+      "interfaces"
+    ],
+    "exercise": "Build a small C# example covering LINQ; add a boundary-case test and explain the result."
+  },
+  "Go": {
+    "category": "Programming languages",
+    "aliases": [
+      "golang"
+    ],
+    "topics": [
+      "goroutines",
+      "channels",
+      "interfaces"
+    ],
+    "exercise": "Build a small Go example covering goroutines; add a boundary-case test and explain the result."
+  },
+  "R": {
+    "category": "Programming languages",
+    "aliases": [],
+    "topics": [
+      "data frames",
+      "vectors",
+      "statistical modeling"
+    ],
+    "exercise": "Build a small R example covering data frames; add a boundary-case test and explain the result."
+  },
+  "React": {
+    "category": "Frameworks",
+    "aliases": [
+      "react.js",
+      "reactjs"
+    ],
+    "topics": [
+      "components",
+      "hooks",
+      "state",
+      "accessibility"
+    ],
+    "exercise": "Build a small React example covering components; add a boundary-case test and explain the result."
+  },
+  "Django": {
+    "category": "Frameworks",
+    "aliases": [],
+    "topics": [
+      "models",
+      "views",
+      "migrations",
+      "authentication"
+    ],
+    "exercise": "Build a small Django example covering models; add a boundary-case test and explain the result."
+  },
+  "Flask": {
+    "category": "Frameworks",
+    "aliases": [],
+    "topics": [
+      "routes",
+      "request validation",
+      "application factories"
+    ],
+    "exercise": "Build a small Flask example covering routes; add a boundary-case test and explain the result."
+  },
+  "FastAPI": {
+    "category": "Frameworks",
+    "aliases": [
+      "fast api"
+    ],
+    "topics": [
+      "schemas",
+      "dependency injection",
+      "async endpoints"
+    ],
+    "exercise": "Build a small FastAPI example covering schemas; add a boundary-case test and explain the result."
+  },
+  "Node.js": {
+    "category": "Frameworks",
+    "aliases": [
+      "nodejs",
+      "node.js"
+    ],
+    "topics": [
+      "event loop",
+      "streams",
+      "package management"
+    ],
+    "exercise": "Build a small Node.js example covering event loop; add a boundary-case test and explain the result."
+  },
+  "Spring Boot": {
+    "category": "Frameworks",
+    "aliases": [
+      "springboot"
+    ],
+    "topics": [
+      "dependency injection",
+      "controllers",
+      "persistence"
+    ],
+    "exercise": "Build a small Spring Boot example covering dependency injection; add a boundary-case test and explain the result."
+  },
+  "Streamlit": {
+    "category": "Frameworks",
+    "aliases": [],
+    "topics": [
+      "widgets",
+      "session state",
+      "caching"
+    ],
+    "exercise": "Build a small Streamlit example covering widgets; add a boundary-case test and explain the result."
+  },
+  "SQL": {
+    "category": "Databases",
+    "aliases": [
+      "structured query language"
+    ],
+    "topics": [
+      "SELECT",
+      "joins",
+      "aggregation",
+      "indexes"
+    ],
+    "exercise": "Build a small SQL example covering SELECT; add a boundary-case test and explain the result."
+  },
+  "SQL joins": {
+    "category": "Databases",
+    "aliases": [
+      "joins",
+      "sql join"
+    ],
+    "topics": [
+      "inner joins",
+      "left joins",
+      "null handling"
+    ],
+    "exercise": "Build a small SQL joins example covering inner joins; add a boundary-case test and explain the result."
+  },
+  "PostgreSQL": {
+    "category": "Databases",
+    "aliases": [
+      "postgres"
+    ],
+    "topics": [
+      "schemas",
+      "transactions",
+      "indexes",
+      "query plans"
+    ],
+    "exercise": "Build a small PostgreSQL example covering schemas; add a boundary-case test and explain the result."
+  },
+  "MySQL": {
+    "category": "Databases",
+    "aliases": [],
+    "topics": [
+      "schema design",
+      "indexes",
+      "transactions"
+    ],
+    "exercise": "Build a small MySQL example covering schema design; add a boundary-case test and explain the result."
+  },
+  "SQLite": {
+    "category": "Databases",
+    "aliases": [
+      "sqlite3"
+    ],
+    "topics": [
+      "constraints",
+      "transactions",
+      "local persistence"
+    ],
+    "exercise": "Build a small SQLite example covering constraints; add a boundary-case test and explain the result."
+  },
+  "MongoDB": {
+    "category": "Databases",
+    "aliases": [
+      "mongo"
+    ],
+    "topics": [
+      "documents",
+      "aggregation",
+      "indexes"
+    ],
+    "exercise": "Build a small MongoDB example covering documents; add a boundary-case test and explain the result."
+  },
+  "Redis": {
+    "category": "Databases",
+    "aliases": [],
+    "topics": [
+      "caching",
+      "expiry",
+      "data structures"
+    ],
+    "exercise": "Build a small Redis example covering caching; add a boundary-case test and explain the result."
+  },
+  "Data structures": {
+    "category": "Core CS",
+    "aliases": [
+      "DSA",
+      "data structures and algorithms"
+    ],
+    "topics": [
+      "arrays",
+      "linked lists",
+      "trees",
+      "complexity"
+    ],
+    "exercise": "Build a small Data structures example covering arrays; add a boundary-case test and explain the result."
+  },
+  "Algorithms": {
+    "category": "Core CS",
+    "aliases": [
+      "algorithm design"
+    ],
+    "topics": [
+      "sorting",
+      "searching",
+      "complexity",
+      "recursion"
+    ],
+    "exercise": "Build a small Algorithms example covering sorting; add a boundary-case test and explain the result."
+  },
+  "Graph algorithms": {
+    "category": "Core CS",
+    "aliases": [
+      "graphs",
+      "graph traversal"
+    ],
+    "topics": [
+      "BFS",
+      "DFS",
+      "shortest paths",
+      "topological sorting"
+    ],
+    "exercise": "Build a small Graph algorithms example covering BFS; add a boundary-case test and explain the result."
+  },
+  "Operating Systems": {
+    "category": "Core CS",
+    "aliases": [
+      "OS",
+      "operating system"
+    ],
+    "topics": [
+      "processes",
+      "threads",
+      "scheduling",
+      "memory"
+    ],
+    "exercise": "Build a small Operating Systems example covering processes; add a boundary-case test and explain the result."
+  },
+  "Computer Networks": {
+    "category": "Core CS",
+    "aliases": [
+      "networking",
+      "computer networking"
+    ],
+    "topics": [
+      "TCP/IP",
+      "DNS",
+      "HTTP",
+      "routing"
+    ],
+    "exercise": "Build a small Computer Networks example covering TCP/IP; add a boundary-case test and explain the result."
+  },
+  "OOP": {
+    "category": "Core CS",
+    "aliases": [
+      "object oriented programming",
+      "object-oriented programming"
+    ],
+    "topics": [
+      "encapsulation",
+      "inheritance",
+      "composition"
+    ],
+    "exercise": "Build a small OOP example covering encapsulation; add a boundary-case test and explain the result."
+  },
+  "DBMS": {
+    "category": "Core CS",
+    "aliases": [
+      "database management systems",
+      "database management system"
+    ],
+    "topics": [
+      "normalization",
+      "ACID",
+      "concurrency"
+    ],
+    "exercise": "Build a small DBMS example covering normalization; add a boundary-case test and explain the result."
+  },
+  "System design": {
+    "category": "Core CS",
+    "aliases": [],
+    "topics": [
+      "capacity",
+      "caching",
+      "consistency",
+      "failure modes"
+    ],
+    "exercise": "Build a small System design example covering capacity; add a boundary-case test and explain the result."
+  },
+  "Git": {
+    "category": "Engineering tools",
+    "aliases": [
+      "version control"
+    ],
+    "topics": [
+      "branches",
+      "merge conflicts",
+      "review workflows"
+    ],
+    "exercise": "Build a small Git example covering branches; add a boundary-case test and explain the result."
+  },
+  "Docker": {
+    "category": "Engineering tools",
+    "aliases": [],
+    "topics": [
+      "images",
+      "containers",
+      "volumes",
+      "networking"
+    ],
+    "exercise": "Build a small Docker example covering images; add a boundary-case test and explain the result."
+  },
+  "Linux": {
+    "category": "Engineering tools",
+    "aliases": [],
+    "topics": [
+      "permissions",
+      "shell",
+      "processes",
+      "logs"
+    ],
+    "exercise": "Build a small Linux example covering permissions; add a boundary-case test and explain the result."
+  },
+  "REST APIs": {
+    "category": "Engineering tools",
+    "aliases": [
+      "REST",
+      "REST API",
+      "RESTful",
+      "RESTful APIs"
+    ],
+    "topics": [
+      "HTTP methods",
+      "validation",
+      "pagination",
+      "status codes"
+    ],
+    "exercise": "Build a small REST APIs example covering HTTP methods; add a boundary-case test and explain the result."
+  },
+  "Testing": {
+    "category": "Engineering tools",
+    "aliases": [
+      "unit testing",
+      "pytest",
+      "JUnit"
+    ],
+    "topics": [
+      "unit tests",
+      "boundaries",
+      "fixtures",
+      "integration tests"
+    ],
+    "exercise": "Build a small Testing example covering unit tests; add a boundary-case test and explain the result."
+  },
+  "CI/CD": {
+    "category": "Engineering tools",
+    "aliases": [
+      "continuous integration",
+      "continuous delivery"
+    ],
+    "topics": [
+      "pipelines",
+      "checks",
+      "artifacts",
+      "deployment"
+    ],
+    "exercise": "Build a small CI/CD example covering pipelines; add a boundary-case test and explain the result."
+  },
+  "AWS": {
+    "category": "Engineering tools",
+    "aliases": [
+      "amazon web services"
+    ],
+    "topics": [
+      "compute",
+      "storage",
+      "IAM",
+      "cost controls"
+    ],
+    "exercise": "Build a small AWS example covering compute; add a boundary-case test and explain the result."
+  },
+  "Pandas": {
+    "category": "Data and ML",
+    "aliases": [],
+    "topics": [
+      "data cleaning",
+      "joins",
+      "groupby",
+      "missing values"
+    ],
+    "exercise": "Build a small Pandas example covering data cleaning; add a boundary-case test and explain the result."
+  },
+  "NumPy": {
+    "category": "Data and ML",
+    "aliases": [],
+    "topics": [
+      "arrays",
+      "broadcasting",
+      "vectorization"
+    ],
+    "exercise": "Build a small NumPy example covering arrays; add a boundary-case test and explain the result."
+  },
+  "Machine Learning": {
+    "category": "Data and ML",
+    "aliases": [
+      "ML"
+    ],
+    "topics": [
+      "splits",
+      "baselines",
+      "features",
+      "evaluation",
+      "leakage"
+    ],
+    "exercise": "Build a small Machine Learning example covering splits; add a boundary-case test and explain the result."
+  },
+  "Scikit-learn": {
+    "category": "Data and ML",
+    "aliases": [
+      "sklearn",
+      "scikit learn"
+    ],
+    "topics": [
+      "pipelines",
+      "preprocessing",
+      "cross-validation"
+    ],
+    "exercise": "Build a small Scikit-learn example covering pipelines; add a boundary-case test and explain the result."
+  },
+  "NLP": {
+    "category": "Data and ML",
+    "aliases": [
+      "natural language processing"
+    ],
+    "topics": [
+      "tokenization",
+      "TF-IDF",
+      "retrieval",
+      "evaluation"
+    ],
+    "exercise": "Build a small NLP example covering tokenization; add a boundary-case test and explain the result."
+  },
+  "Statistics": {
+    "category": "Data and ML",
+    "aliases": [
+      "statistical analysis"
+    ],
+    "topics": [
+      "distributions",
+      "sampling",
+      "uncertainty",
+      "hypothesis tests"
+    ],
+    "exercise": "Build a small Statistics example covering distributions; add a boundary-case test and explain the result."
+  },
+  "Excel": {
+    "category": "Data and ML",
+    "aliases": [
+      "microsoft excel"
+    ],
+    "topics": [
+      "formulas",
+      "pivot tables",
+      "data validation"
+    ],
+    "exercise": "Build a small Excel example covering formulas; add a boundary-case test and explain the result."
+  },
+  "Power BI": {
+    "category": "Data and ML",
+    "aliases": [
+      "powerbi"
+    ],
+    "topics": [
+      "data models",
+      "DAX",
+      "dashboards"
+    ],
+    "exercise": "Build a small Power BI example covering data models; add a boundary-case test and explain the result."
+  },
+  "Tableau": {
+    "category": "Data and ML",
+    "aliases": [],
+    "topics": [
+      "dimensions",
+      "measures",
+      "filters",
+      "dashboards"
+    ],
+    "exercise": "Build a small Tableau example covering dimensions; add a boundary-case test and explain the result."
+  },
+  "TensorFlow": {
+    "category": "Data and ML",
+    "aliases": [],
+    "topics": [
+      "tensors",
+      "training loops",
+      "regularization"
+    ],
+    "exercise": "Build a small TensorFlow example covering tensors; add a boundary-case test and explain the result."
+  },
+  "PyTorch": {
+    "category": "Data and ML",
+    "aliases": [],
+    "topics": [
+      "tensors",
+      "autograd",
+      "datasets",
+      "training loops"
+    ],
+    "exercise": "Build a small PyTorch example covering tensors; add a boundary-case test and explain the result."
+  }
+}

@@ -1,0 +1,21 @@
+Alex Example
+alex@example.com | +1 202 555 0142
+
+Education
+B.Tech in Computer Science, Example Institute of Technology
+CGPA: 8.4/10 | Expected graduation 2027
+
+Technical Skills
+Python, SQL, SQLite, Git, Pandas, Data structures, Testing
+
+Projects
+Campus Library Dashboard
+- Built a Python and SQLite library dashboard to track 300 synthetic lending records.
+- Analyzed overdue loans with SQL and Pandas and validated 12 data-quality tests.
+- Implemented Git version control and documented setup for 3 student collaborators.
+
+Certifications
+Example campus workshop: introductory programming (synthetic demonstration entry)
+
+Achievements
+- Developed a working library prototype for a campus project demonstration.

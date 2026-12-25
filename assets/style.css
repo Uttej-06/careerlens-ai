@@ -1,0 +1,23 @@
+.stApp { background: #f7f9fc; }
+.block-container { max-width: 1260px; padding-top: 2rem; padding-bottom: 3rem; }
+[data-testid="stSidebar"] { background: #ffffff; border-right: 1px solid #e1e7ef; }
+h1, h2, h3 { letter-spacing: -0.035em; color: #172b43; }
+h1 { font-weight: 750 !important; }
+.brand { display:flex; align-items:center; gap:10px; margin:8px 0 24px; font-size:21px; font-weight:750; }
+.brand-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:11px; background:#236b58; color:white; }
+.eyebrow { color:#236b58; font-size:11px; font-weight:750; letter-spacing:0.15em; text-transform:uppercase; }
+.hero { padding:28px 30px; border:1px solid #d9e6e0; border-radius:18px; background:#edf5f1; margin:16px 0 24px; }
+.hero h2 { margin:6px 0 10px; max-width:660px; font-size:31px; }
+.hero p { color:#516573; max-width:720px; margin:0; line-height:1.7; }
+[data-testid="stMetric"] { background:white; padding:18px 20px; border:1px solid #e1e7ef; border-radius:13px; min-height:120px; }
+[data-testid="stMetricLabel"] { color:#617184; font-size:13px; }
+[data-testid="stMetricValue"] { font-size:30px; color:#172b43; }
+.chips { display:flex; gap:7px; flex-wrap:wrap; margin:8px 0 18px; }
+.chip { padding:5px 10px; border-radius:7px; font-size:12px; font-weight:600; background:#edf1f6; color:#465b72; }
+.chip.good { background:#e5f3eb; color:#246143; }
+.chip.partial { background:#fff2d8; color:#895b0a; }
+.chip.missing { background:#fce9e7; color:#a2443b; }
+.subtle { color:#65768a; font-size:12px; line-height:1.7; }
+[data-testid="stVerticalBlockBorderWrapper"] { background:white; border-radius:13px; }
+.stButton button, .stDownloadButton button { border-radius:8px; font-weight:600; }
+@media (max-width:640px) { .block-container { padding:1rem; } h1 { font-size:32px !important; line-height:1.2 !important; } .hero { padding:20px; } .hero h2 { font-size:25px; } }

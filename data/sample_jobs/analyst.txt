@@ -1,0 +1,6 @@
+Data Analyst Intern
+Required skills:
+Python, SQL, Pandas, Statistics
+Bachelor's degree or currently pursuing a degree.
+Preferred skills:
+Excel, Power BI

@@ -1,0 +1,7 @@
+Jamie Example
+Education
+B.Tech Computer Science
+Skills
+Python
+Projects
+- Made app

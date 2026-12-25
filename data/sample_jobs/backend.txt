@@ -1,0 +1,7 @@
+Backend Developer Intern
+Required skills:
+Python, SQL, REST APIs, Git, Testing
+B.Tech or bachelor's degree in computer science or a related field; current students eligible.
+Build validated HTTP endpoints and collaborate through version control.
+Preferred skills:
+Docker, PostgreSQL
