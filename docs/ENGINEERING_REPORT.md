@@ -20,8 +20,10 @@ The model's original authors retain pretraining credit. This project integrates 
 - Public engine: **10 tests passed** for extraction, boundaries, score normalization, missing data, counterfactual identity inputs, semantic vectors, passage coverage, and roadmap grounding.
 - Public production build: succeeded.
 - Browser dependency audit: **0 vulnerabilities** at the verified installation.
-- Python edition: final local rerun **57 tests passed**, **97%** core-module statement coverage.
-- Actual Chrome journey against the production browser build passed PDF/DOCX/TXT upload, real MiniLM inference, PDF download, four-role model comparison, six section-retrieval questions, saved-summary deletion, and a 390px layout. No outbound POST/PUT requests or page JavaScript errors were observed.
+- Python edition: final local rerun **57 tests passed**, **97%** core-module statement coverage. The [hosted Ubuntu CI run](https://github.com/Uttej-06/careerlens-ai/actions/runs/51789373296) independently passed all 57 tests in 5.37 seconds, with 97% coverage, Ruff, and dependency checks.
+- Actual Chrome journey against **https://uttej-06.github.io/careerlens-ai/** passed PDF/DOCX/TXT upload, real MiniLM inference, PDF download, four-role model comparison, six section-retrieval questions, saved-summary deletion, and a 390px layout. No outbound POST/PUT requests or page JavaScript errors were observed.
+- The fresh live-browser model run completed in **14.1 seconds** on the test device. The fictional backend-role example scored **56.5/100**, with **80%** required coverage, **43%** project evidence, and one missing required skill (REST APIs). Five actual nearest-passage cosine values were shown. These are measured example outputs, not constants or accuracy benchmarks; visitor timings vary.
+- The downloaded PDF was opened and checked for model/gap content and omission of candidate name/email. Live screenshots are committed under `assets/screenshots/live-*.png`; detailed machine-local artifacts remain ignored.
 - Ruff and staged-file whitespace checks passed. Release review found no forbidden private/runtime paths or recognized credential patterns; all local documentation links resolve and the viva has exactly 100 numbered answers.
 
 The previous local Python record is in `PYTHON_VERIFICATION.md`. Coverage and passing software tests do not measure NLP accuracy or certify fairness/security.
@@ -38,7 +40,19 @@ No OCR; finite English taxonomy; heuristic headings/negation; simple degree leve
 
 ## Publishing and deployment
 
-The authenticated API confirmed account `Uttej-06`. The public repository was created at `https://github.com/Uttej-06/careerlens-ai`, and Pages was enabled using GitHub Actions. GitHub returned the Pages URL `https://uttej-06.github.io/careerlens-ai/`. Deployment and live inference verification remain pending until the workflow and live browser check complete.
+The authenticated API confirmed account `Uttej-06`. Publication and live deployment **succeeded**:
+
+- [Public GitHub repository](https://github.com/Uttej-06/careerlens-ai), attributed to Uttej.
+- [Live CareerLens AI](https://uttej-06.github.io/careerlens-ai/), served over HTTPS by GitHub Pages.
+- [Successful initial Pages workflow](https://github.com/Uttej-06/careerlens-ai/actions/runs/51789373305).
+
+The live URL was tested in Chrome with actual downloaded pretrained weights, not mocked model responses. No paid backend or inference API is configured. Pages hosts static assets and model inference runs on the visitor's device. Free hosting remains subject to provider quotas and policies; unlimited availability is not promised. The optional Python edition remains a local Streamlit application; it is not deployed on Pages.
+
+## Acceptance and remaining steps
+
+All requested functional acceptance areas are implemented and exercised: startup, uploads and manual text, parsing, resume/job analysis, skill extraction, explainable matching, gaps, roadmaps, comparisons, PDF reports, local SQLite history/deletion, automated tests, and documentation. Architecture/ER diagrams, HOD evaluation, 100 viva answers, demo scripts, and deployment configuration are included. The public edition additionally passed the real live model journey. No known blocking bugs remain from these checks; the limitations above still apply.
+
+There are no remaining publication or deployment steps for visitors: share the live URL. Revoke the GitHub credential previously pasted into chat if this has not already been done. Resume data and runtime databases are excluded from Git, and only fictional fixtures/screenshots are published.
 
 ## Run locally
 
@@ -52,4 +66,4 @@ npm run dev
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Use `DEPLOYMENT.md` for GitHub Pages configuration and live verification. Hosted acceptance requires the actual URL to pass the browser journey.
+Use `DEPLOYMENT.md` for GitHub Pages configuration and repeating live verification. Changes pushed to `main` automatically run the Pages deployment workflow.

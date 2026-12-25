@@ -6,9 +6,11 @@ A portfolio project by **Uttej** — [GitHub profile](https://github.com/Uttej-0
 
 CareerLens uses a **real pretrained MiniLM sentence-transformer** to connect resume evidence with job requirements. The public edition runs inference in your browser: no paid inference API, no API key, and no server receiving your resume text.
 
-Public deployment status and the verified URL are recorded in [the engineering report](docs/ENGINEERING_REPORT.md). The repository contains the complete public application and the retained modular Python/Streamlit implementation.
+[**Open the live app**](https://uttej-06.github.io/careerlens-ai/) · [**GitHub repository**](https://github.com/Uttej-06/careerlens-ai)
 
-![CareerLens public dashboard](assets/screenshots/public-local-dashboard.png)
+Published and verified on December 25, 2026, including real model inference, document uploads, reports, comparison, and history deletion against the public URL. See [the engineering report](docs/ENGINEERING_REPORT.md) for measured results. The repository contains the complete public application and the retained modular Python/Streamlit implementation.
+
+![CareerLens live dashboard](assets/screenshots/live-dashboard.png)
 
 ## What the model actually does
 
@@ -17,6 +19,8 @@ The app downloads `Xenova/all-MiniLM-L6-v2` at revision `751bff37182d3f1213fa05d
 Every job passage is compared with retained resume passages using cosine similarity. The UI shows the requirement, nearest resume passage, and actual cosine value. It also offers six model-driven retrieval questions across resume sections. **This is a pretrained embedding model, not a generative chatbot or a model trained to predict hiring.** The original model authors retain credit for pretraining.
 
 Model failure is visible. There is no hidden substitution of keywords for inference. An explicit **Use rules only** option excludes semantic similarity and labels the result accordingly.
+
+![Live model analysis with score components and retrieved evidence](assets/screenshots/live-model-match.png)
 
 ## Features
 
