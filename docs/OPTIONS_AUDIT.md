@@ -12,9 +12,11 @@ These behaviors are corrected. Job forms require both fields, comparisons need t
 
 A further extraction defect was reproduced: “Machine Learning, Python, SQL” lost the Python/SQL mentions because “learning” was interpreted as an unfinished skill claim. Field names and affirmative “but/however” clauses now retain their technologies while actual “learning Python” claims remain excluded from confirmed mentions.
 
+The new hosted browser gate also caught a model download failure. Diagnostics reproduced overlapping ONNX requests and Chrome cache-write failures during optional download-percentage tracking. The pinned library's missing-Content-Length path performs another metadata GET. Removing the optional callback preserves stage-based status, caching and real inference while avoiding those overlapping downloads. The full-journey script now requires exactly one cold ONNX request and zero failed model/runtime requests.
+
 ## Control inventory and test evidence
 
-| Workspace | Options exercised | Local result |
+| Workspace | Options exercised | Local / live Chrome result |
 |---|---|---|
 | Dashboard | Real metrics, resume quick start, explicit sample journey, navigation, brand link, session reset | Passed |
 | Resume Analyzer | PDF/DOCX/TXT, pasted text, sample loading, editing, structured review, bullet feedback, automatic/manual model review, filename persistence | Passed |
@@ -37,7 +39,9 @@ Evidence comes from three real-browser scripts:
 
 Automated checks: **23 JavaScript tests passed**, **57 Python tests passed**, **97% Python core-module statement coverage**, Ruff clean, successful production build, and zero reported npm audit vulnerabilities at this installation. Test counts and coverage are not NLP accuracy measurements.
 
-The Pages workflow now runs all three browser scripts against its production preview before publishing. Hosted verification for this release is recorded here after the deployment completes.
+The Pages workflow now runs all three browser scripts against its production preview before publishing. The final [Pages build and deployment](https://github.com/Uttej-06/careerlens-ai/actions/runs/51796289289) and [Python CI](https://github.com/Uttej-06/careerlens-ai/actions/runs/51796289303) passed for application commit `e6b7e5b`.
+
+All three scripts then passed against **https://uttej-06.github.io/careerlens-ai/** on December 25, 2026. The live full journey verified one cold ONNX download with zero failed model/runtime requests, real 384D MiniLM inference, PDF/DOCX/TXT parsing, PDF export, four-role comparison, summary deletion and mobile layout. The synthetic backend example produced **56.4/100**, with **80%** required coverage, **43%** project evidence and one required gap. Regression checks verified stale-result clearing and blocked-download recovery; the options audit exercised every row above. No page JavaScript errors occurred in the successful flows. Machine-local JSON evidence is under ignored `artifacts/live-*.json`; the refreshed public screenshot is committed under `assets/screenshots/live-model-match.png`.
 
 ## Limits of this conclusion
 
