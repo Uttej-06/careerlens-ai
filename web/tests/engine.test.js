@@ -12,6 +12,13 @@ test('exact aliases, boundaries, duplicates and negation',()=>{
   assert.deepEqual(extractSkills('No experience with Docker\nLearning Java\nPlan to learn Python'),{});
   assert.deepEqual(Object.keys(extractSkills('Python Python\npython3')),['Python']);
 });
+test('learning field names do not negate adjacent technologies or affirmative clauses',()=>{
+  assert.deepEqual(Object.keys(extractSkills('Machine Learning, Python, SQL, PyTorch')).sort(),['Machine Learning','Python','SQL','PyTorch'].sort());
+  assert.ok(extractSkills('Deep learning with Python and PyTorch').Python);
+  assert.deepEqual(Object.keys(extractSkills('No Docker, but Python and SQL')).sort(),['Python','SQL']);
+  assert.deepEqual(Object.keys(extractSkills('Not only Python but SQL')).sort(),['Python','SQL']);
+  assert.deepEqual(extractSkills('Currently learning Python\nNo experience with Docker'),{});
+});
 test('review is a nine-check checklist, not a model rating',()=>{
   const review=reviewResume(resume);assert.equal(review.passed,9);assert.equal(review.total,9);
   assert.equal(resume.name,'Alex Example');assert.equal(resume.education.includes('B.Tech'),true);

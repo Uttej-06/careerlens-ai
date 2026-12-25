@@ -42,7 +42,10 @@ export function extractSkills(text) {
   for (const line of text.split('\n')) for (const [skill,pattern] of patterns) {
     pattern.lastIndex=0;
     for (const match of line.matchAll(pattern)) {
-      const prefix=line.slice(Math.max(0,match.index-60),match.index);
+      const prefix=line.slice(Math.max(0,match.index-120),match.index)
+        .split(/\b(?:but|however)\b/i).at(-1)
+        .replace(/\b(?:machine|deep|reinforcement)\s+learning\b/gi,'')
+        .replace(/\bnot\s+only\b/gi,'');
       if (/\b(no|not|without|lack|learning|plan to learn)\b[^.;:]*$/i.test(prefix)) continue;
       (out[skill] ||= []);
       if (!out[skill].includes(line.trim())) out[skill].push(line.trim());

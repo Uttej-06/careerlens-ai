@@ -21,7 +21,7 @@ The model's original authors retain pretraining credit. This project integrates 
 
 Release 2.2 addresses the follow-up report of comparisons proceeding without complete fields. It removes implicit job examples, requires title/description and two-to-five added roles, preserves unfinished drafts, rejects duplicates/invalid weights, and handles ties/unavailable scores honestly. It also hardens history parsing, adds file-read cancellation, distinguishes missing requirements from no gaps, progresses roadmap practice across cycles, and exports the selected roadmap duration.
 
-The [options audit](OPTIONS_AUDIT.md) inventories the controls, reproduced defects, test evidence, and limits. Local results: **22 JavaScript tests**, **57 Python tests**, **97% Python core statement coverage**, all three Chrome journeys, Ruff, production build, and zero npm audit vulnerabilities. Browser journeys now gate Pages publication. Live re-verification follows deployment.
+The [options audit](OPTIONS_AUDIT.md) inventories the controls, reproduced defects, test evidence, and limits, including a corrected negation bug that dropped technologies following “Machine Learning.” Local results: **23 JavaScript tests**, **57 Python tests**, **97% Python core statement coverage**, all three Chrome journeys, Ruff, production build, and zero npm audit vulnerabilities. Browser journeys now gate Pages publication. Live re-verification follows deployment.
 
 ### December 25 follow-up: upload, matching state, and model loading
 

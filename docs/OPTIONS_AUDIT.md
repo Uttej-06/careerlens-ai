@@ -10,6 +10,8 @@ The audit also found that reports always included a seven-day roadmap regardless
 
 These behaviors are corrected. Job forms require both fields, comparisons need two to five complete added roles, drafts persist, and examples load only through explicit buttons. Duplicate roles and invalid weights are rejected before inference. Equal scores share a rank; unavailable scores have no winner. History is validated, storage errors are explained, file/model cancellation prevents late results, and reports follow the selected 7/30-day plan.
 
+A further extraction defect was reproduced: “Machine Learning, Python, SQL” lost the Python/SQL mentions because “learning” was interpreted as an unfinished skill claim. Field names and affirmative “but/however” clauses now retain their technologies while actual “learning Python” claims remain excluded from confirmed mentions.
+
 ## Control inventory and test evidence
 
 | Workspace | Options exercised | Local result |
@@ -33,7 +35,7 @@ Evidence comes from three real-browser scripts:
 - `scripts/public_regression_check.py`: stale edits, persistent filename, failure/retry, and same-origin model loading.
 - `scripts/public_options_audit.py`: the controls and invalid states listed above, including deliberate storage failures and a delayed file-read cancellation.
 
-Automated checks: **22 JavaScript tests passed**, **57 Python tests passed**, **97% Python core-module statement coverage**, Ruff clean, successful production build, and zero reported npm audit vulnerabilities at this installation. Test counts and coverage are not NLP accuracy measurements.
+Automated checks: **23 JavaScript tests passed**, **57 Python tests passed**, **97% Python core-module statement coverage**, Ruff clean, successful production build, and zero reported npm audit vulnerabilities at this installation. Test counts and coverage are not NLP accuracy measurements.
 
 The Pages workflow now runs all three browser scripts against its production preview before publishing. Hosted verification for this release is recorded here after the deployment completes.
 
