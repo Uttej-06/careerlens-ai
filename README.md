@@ -14,11 +14,13 @@ Published and verified on December 25, 2026, including real model inference, doc
 
 ## What the model actually does
 
-The app downloads `Xenova/all-MiniLM-L6-v2` at revision `751bff37182d3f1213fa05d7196b954e230abad9`. Transformers.js executes quantized ONNX weights in a Web Worker using WebAssembly. Each short passage becomes a **384-dimensional embedding**.
+The app loads `Xenova/all-MiniLM-L6-v2` at revision `751bff37182d3f1213fa05d7196b954e230abad9`. The build verifies upstream file checksums and packages the model and WASM runtime on GitHub Pages. Visitors download them from the **same website**, without needing access to Hugging Face or a runtime CDN. Transformers.js executes quantized ONNX weights in a Web Worker using WebAssembly. Each short passage becomes a **384-dimensional embedding**.
 
 Every job passage is compared with retained resume passages using cosine similarity. The UI shows the requirement, nearest resume passage, and actual cosine value. It also offers six model-driven retrieval questions across resume sections. **This is a pretrained embedding model, not a generative chatbot or a model trained to predict hiring.** The original model authors retain credit for pretraining.
 
 Model failure is visible. There is no hidden substitution of keywords for inference. An explicit **Use rules only** option excludes semantic similarity and labels the result accordingly.
+
+Uploading a resume immediately extracts text, displays its filename and rule review, and starts the six-question model section retrieval. A **Load MiniLM** control also checks readiness independently. The loaded indicator requires a successful embedding; failed downloads expose **Retry model loading**. Editing a resume, job, skill selection, or weights clears previous results. Job Matcher can extract and analyze the current description in one click.
 
 ![Live model analysis with score components and retrieved evidence](assets/screenshots/live-model-match.png)
 
@@ -69,10 +71,11 @@ flowchart LR
     Score --> Report[Local PDF download]
     Score --> Save[Opt-in browser summaries]
     GitHub[GitHub Pages] --> UI
-    HF[Hugging Face model assets] --> Worker
+    GitHub --> Model[Checksum-verified MiniLM and WASM assets]
+    Model --> Worker
 ```
 
-Pages serves static files; it does **not** execute Python. Browser inference avoids a paid continuously running model server. First use needs downloads; speed/memory depend on the device. Neither Pages nor model hosting is promised unlimited.
+Pages serves static files; it does **not** execute Python. Browser inference avoids a paid continuously running model server. First use needs about 38 MB of model/runtime downloads; speed/memory depend on the device. Pages usage is subject to hosting limits.
 
 ## Run the public browser app
 
@@ -121,6 +124,8 @@ cd ..
 ```
 
 `scripts/public_browser_check.py` tests uploads, **actual model inference**, reports, comparison, deletion, and mobile layout in Chrome. Set `CAREERLENS_PUBLIC_URL` to test the deployed site. It does not mock inference. Results appear in the engineering report; coverage is not NLP accuracy.
+
+`scripts/public_regression_check.py` also tests stale edits, malformed replacement uploads, persistent filenames, manual skill corrections, download failure/retry, and real inference with external model/CDN hosts blocked.
 
 ## Privacy and limitations
 

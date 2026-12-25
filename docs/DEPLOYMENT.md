@@ -38,14 +38,19 @@ Review author identity, staged paths, samples/screenshots, and documents. Exclud
 
 Vite base path is `/careerlens-ai/`. A repository rename requires updating it.
 
+`npm run build` first runs `web/scripts/prepare-model.mjs`. It downloads pinned model files, verifies upstream checksums, and copies the locked WASM runtime into ignored `web/public/models` and `web/public/runtime` directories. Vite includes these files in `web/dist`. No credentials are needed. Upstream licenses and notices are shipped with the assets. Windows downloads use PowerShell's TLS validation; Linux uses curl. Neither disables certificate verification.
+
 ## Live verification
 
 ```powershell
 $env:CAREERLENS_PUBLIC_URL = '<actual Pages URL>'
 .\.venv\Scripts\python.exe scripts/public_browser_check.py
+.\.venv\Scripts\python.exe scripts/public_regression_check.py
 ```
 
 Actual Chrome uploads synthetic PDF/DOCX/TXT, runs real MiniLM inference, downloads/opens a PDF, compares four roles with the model, retrieves six section-review passages, saves/deletes history, and checks a 390px screen. It records results and network hosts under ignored artifacts.
+
+The regression journey blocks external model/CDN domains while loading real local embeddings, checks automatic upload results and retained filenames, invalidates stale resume/job/skill results, and exercises blocked model assets followed by a successful retry.
 
 ## Costs, privacy, and limits
 

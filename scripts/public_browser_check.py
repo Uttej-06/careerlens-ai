@@ -48,17 +48,18 @@ with sync_playwright() as p:
         page.get_by_label("Upload resume", exact=True).set_input_files(
             str(ROOT / "data/sample_resumes" / filename)
         )
-        expect(page.get_by_role("alert")).to_contain_text("Text extracted", timeout=30000)
+        expect(page.locator("#uploaded-file")).to_contain_text(filename, timeout=30000)
         expect(page.get_by_label("Review or paste resume text")).to_have_value(
             __import__("re").compile("Alex Example")
         )
-        page.get_by_role("button", name="Review resume", exact=True).click()
+        expect(page.get_by_role("alert")).to_contain_text("Model-based section retrieval completed", timeout=245000)
         expect(page.get_by_text("9 of 9", exact=True)).to_be_visible()
+        expect(page.get_by_role("heading", name="Your next improvements")).to_be_visible()
+        expect(page.locator(".evidence")).to_have_count(6)
         record(f"Parsed and reviewed {filename}")
     page.screenshot(path=str(SCREENSHOTS / f"{TAG}-resume.png"), full_page=True)
 
     nav("Job Matcher")
-    page.get_by_role("button", name="Extract job requirements", exact=True).click()
     page.get_by_role("button", name="Analyze with MiniLM", exact=True).click()
     start = time.monotonic()
     try:

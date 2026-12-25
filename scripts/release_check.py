@@ -10,7 +10,7 @@ files = [name for name in files if name]
 for name in files:
     path = Path(name)
     assert path.parts[0] not in {"private", "artifacts", ".venv", "uploads"}, f"Private path tracked: {name}"
-    assert "node_modules" not in path.parts and not name.startswith("web/dist/"), (
+    assert "node_modules" not in path.parts and not name.startswith(("web/dist/", "web/public/models/", "web/public/runtime/")), (
         f"Generated dependency/build path tracked: {name}"
     )
     assert path.suffix not in {".db", ".sqlite", ".sqlite3", ".log"}, f"Runtime file tracked: {name}"

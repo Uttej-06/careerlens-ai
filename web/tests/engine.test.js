@@ -66,3 +66,27 @@ test('sparse text does not get a perfect checklist and unknown jobs yield no sco
   assert.ok(reviewResume(sparse).passed<9);
   assert.equal(matchResume(resume,parseJob('Enthusiastic team player wanted')).score,null);
 });
+
+test('common resume headings and introductory technical evidence survive parsing',()=>{
+  const parsed=parseResume('Taylor Example\ntaylor@example.test\nBuilt Python services with SQL and integration tests.\nEDUCATIONAL QUALIFICATIONS:\nB.Tech Computer Science\nTECHNICAL PROFICIENCY\nPython, SQL\nPROJECT EXPERIENCE\n- Implemented a Python API with SQL queries and documented tests.\nINTERNSHIP EXPERIENCE\n- Tested SQL queries for a student records service.');
+  assert.ok(parsed.technical.includes('Built Python services'));
+  assert.ok(parsed.projects.includes('Implemented'));
+  assert.ok(parsed.experience.includes('Tested'));
+  assert.deepEqual(parsed.degrees,['bachelor']);
+  assert.ok(!parsed.technical.includes('taylor@example.test'));
+});
+
+test('inline required and preferred clauses stay separate',()=>{
+  const inline=parseJob('Required skills: Python, SQL; Preferred: Docker, PostgreSQL');
+  assert.deepEqual(inline.required,['Python','SQL']);
+  assert.deepEqual(inline.preferred,['Docker','PostgreSQL']);
+});
+
+test('bullet feedback identifies concrete edits and repeated statements',()=>{
+  const result=reviewResume(parseResume('Taylor Example\nProjects\n- Used Python\n- Used Python\n- Built a Python service with SQL and documented tests.'));
+  assert.equal(result.bulletCount,3);
+  assert.equal(result.repeated.length,1);
+  assert.equal(result.bulletFeedback.length,2);
+  assert.ok(result.bulletFeedback[0].reasons.some(r=>r.includes('technical task')));
+  assert.equal(result.checks.find(c=>c.name==='Distinct statements').passed,false);
+});

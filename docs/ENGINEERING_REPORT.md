@@ -17,6 +17,18 @@ The model's original authors retain pretraining credit. This project integrates 
 
 ## Tests and verification
 
+### December 25 follow-up: upload, matching state, and model loading
+
+The user reported missing uploaded-resume feedback, an unloaded-model indicator, and unsatisfactory matching. Chrome reproduction confirmed that the original happy-path model inference worked, but the UI reset the file picker, deferred results until another click, and could retain stale results after input changes. The user's own resume was not available for diagnosis.
+
+Version 2.1 shows the filename and rule review immediately after upload, automatically runs model section retrieval, and exposes the retrieved passages. It adds common resume heading variants, concrete bullet feedback, and correct splitting of inline required/preferred job clauses. Editing resume/job text, selected skills, or weights invalidates old results. Job matching can extract and analyze current text in one click; requirement correction uses checkboxes.
+
+Model/runtime files now ship from Pages, with build-time checksum verification and retained upstream licenses. Visitors no longer need model-host/CDN downloads. Idle/loading/ready/failure states are distinct, retries start a fresh worker, and the loaded state requires a successful 384D embedding probe. A tokenizer metadata issue found during development of same-origin loading was fixed and retested before release.
+
+Local release checks: **13 browser-engine tests passed**, **57 Python tests passed**, **97%** core-module coverage, production build, Ruff, and **0 npm audit vulnerabilities**. Both Chrome journeys passed: the full upload/report/comparison/history/mobile flow, plus persistent filenames, stale edits, skill corrections, failed replacement uploads, model failure/retry, and real inference with Hugging Face/jsDelivr blocked. Refreshed live verification for this revision is recorded after deployment below.
+
+### Initial publication verification
+
 - Public engine: **10 tests passed** for extraction, boundaries, score normalization, missing data, counterfactual identity inputs, semantic vectors, passage coverage, and roadmap grounding.
 - Public production build: succeeded.
 - Browser dependency audit: **0 vulnerabilities** at the verified installation.

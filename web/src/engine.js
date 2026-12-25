@@ -1,18 +1,18 @@
 import catalog from '../../data/skills_taxonomy.json' with { type: 'json' };
 
 export { catalog };
-export const VERSION = '2.0.0-browser';
+export const VERSION = '2.1.0-browser';
 export const WEIGHTS = { required: .4, preferred: .15, semantic: .2, projects: .15, education: .1 };
 export const MODEL = { id: 'Xenova/all-MiniLM-L6-v2', revision: '751bff37182d3f1213fa05d7196b954e230abad9', dimensions: 384, dtype: 'q8' };
 const escapeRE = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const patterns = Object.entries(catalog).map(([skill, meta]) => [skill, new RegExp(`(?<![\\w+#])(?:${[skill,...meta.aliases].map(escapeRE).join('|')})(?![\\w+#])`, 'ig')]);
 export const ACTION = /\b(built|developed|designed|implemented|analyzed|automated|created|tested|reduced|improved|led|deployed|optimized)\b/i;
 const HEADINGS = {
-  education:['education','academic qualifications','academic background'],
-  skills:['skills','technical skills','technologies','technical expertise','programming languages'],
-  projects:['projects','academic projects','personal projects','selected projects'],
-  experience:['experience','work experience','professional experience','internship','internships'],
-  certifications:['certifications','certificates','courses'],
+  education:['education','academic qualifications','academic background','educational qualifications','education and qualifications'],
+  skills:['skills','technical skills','technologies','technical expertise','programming languages','technical proficiency','technical competencies','skills and technologies','skills & technologies','relevant coursework'],
+  projects:['projects','academic projects','personal projects','selected projects','project experience','technical projects','projects and achievements','projects & achievements'],
+  experience:['experience','work experience','professional experience','internship','internships','internship experience','employment history','professional experience and internships'],
+  certifications:['certifications','certificates','courses','certifications and training','certifications & training'],
   achievements:['achievements','awards','accomplishments'],
   summary:['summary','profile','objective','professional summary'],
   personal:['personal information','personal details','contact','references'],
@@ -28,8 +28,8 @@ export function validateText(text, label='Resume', max=30000) {
 export function sections(text) {
   const out={header:[]}; let current='header';
   for (const original of text.split(/\r?\n/)) {
-    const line=original.trim(), match=line.replace(/^[#\s]+/, '').match(/^([^:]+)(?::\s*(.*))?$/);
-    const name=(match?.[1] || '').replace(/[-–—:]$/,'').trim().toLowerCase();
+    const line=original.trim(), match=line.replace(/^[#\s•▪]+/, '').match(/^([^:]+)(?::\s*(.*))?$/);
+    const name=(match?.[1] || '').replace(/\s*[|\-–—:]+$/,'').trim().toLowerCase();
     const key=Object.keys(HEADINGS).find(k=>HEADINGS[k].includes(name));
     if (key) { current=key; out[current] ||= []; if (match[2]) out[current].push(match[2]); }
     else (out[current] ||= []).push(line);
@@ -66,7 +66,8 @@ export function parseResume(input) {
   const first=(blocks.header || '').split('\n')[0];
   const name=/^[\p{L}]+(?:[ .'-]+[\p{L}]+){1,4}$/u.test(first) && !/^(curriculum vitae|software engineer)$/i.test(first) ? first : null;
   const source=Object.entries(blocks).filter(([key])=>['skills','projects','experience','certifications','achievements','summary'].includes(key));
-  const technical=sanitizeEvidence(source.length ? source.map(([,v])=>v).join('\n') : text.split('\n').filter(line=>line!==first).join('\n'));
+  const headerEvidence=(blocks.header||'').split('\n').filter(line=>line!==first);
+  const technical=sanitizeEvidence([...headerEvidence,...source.map(([,v])=>v)].join('\n'));
   return { text, name, email:text.match(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/g)||[], sections:blocks, skills:extractSkills(technical), technical, degrees:degrees(blocks.education||''),
     projects:blocks.projects||'', experience:blocks.experience||'', education:blocks.education||'',
     phone:(blocks.header||'').match(/(?:\+?\d[\d ()-]{8,}\d)/g)||[],
@@ -89,12 +90,19 @@ export function reviewResume(resume) {
     ['Readable text blocks',!resume.text.split('\n').some(l=>l.split(/\s+/).length>45),'Split long paragraphs into readable statements.'],
   ].map(([name,passed,suggestion])=>({name,passed,suggestion}));
   const weak=bullets.filter(b=>!ACTION.test(b)||b.split(/\s+/).length<6||b.split(/\s+/).length>35);
-  return {checks,passed:checks.filter(c=>c.passed).length,total:checks.length,weak,words:resume.text.split(/\s+/).length};
+  const bulletFeedback=weak.map(text=>({text,reasons:[
+    ...(!ACTION.test(text)?['Start with the action you actually took, such as Built, Tested, or Implemented.']:[]),
+    ...(text.split(/\s+/).length<6?['Add the technical task and its purpose; this statement has fewer than six words.']:[]),
+    ...(text.split(/\s+/).length>35?['Split this statement into shorter bullets; it has more than 35 words.']:[]),
+  ]}));
+  const repeated=bullets.filter((_,i)=>normalized.indexOf(normalized[i])!==i);
+  const strengths=checks.filter(c=>c.passed).map(c=>c.name);
+  return {checks,passed:checks.filter(c=>c.passed).length,total:checks.length,weak,bulletFeedback,repeated,strengths,bulletCount:bullets.length,words:resume.text.split(/\s+/).length};
 }
 
 export function parseJob(input,title='Target role') {
   const text=validateText(input,'Job description',18000); let mode='required'; const required=new Set(),preferred=new Set();
-  for (const line of text.split('\n')) {
+  for (const line of text.split(/\n|;|(?=\b(?:preferred|nice.to.have|optional|bonus|required skills|requirements|must.have|essential|mandatory)\s*:)/i)) {
     if (/\b(preferred|nice.to.have|optional|bonus)\b/i.test(line)) mode='preferred';
     else if (/\b(required|requirements|must.have|essential|mandatory)\b/i.test(line)) mode='required';
     Object.keys(extractSkills(line)).forEach(s=>(mode==='preferred'?preferred:required).add(s));

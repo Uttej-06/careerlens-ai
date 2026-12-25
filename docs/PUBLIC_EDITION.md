@@ -24,6 +24,10 @@ No free service is promised unlimited. This architecture targets a portfolio dem
 - Output: 384-dimensional mean-pooled, normalized sentence embeddings.
 - License: Apache-2.0 per the model-host metadata.
 
+The build downloads the fixed upstream files, verifies their Git blob hashes and the ONNX SHA-256, and includes them in the Pages artifact with their license/model card. Runtime files come from the locked ONNX Runtime package with its license/notices. Generated assets stay out of Git. The browser accesses only same-origin model/runtime paths; Hugging Face and jsDelivr are not inference-time dependencies. The runtime path includes its version and the model path includes its revision.
+
+Model readiness includes a real embedding probe. Uploads immediately show the rule review and filename, then automatically run section retrieval. Idle, loading, loaded, and failed states are distinct; failures can retry in a fresh worker. Editing inputs invalidates old results, and direct job matching uses the latest text without requiring a separate extraction click.
+
 The encoder retrieves related passages; it does not generate advice. Transparent rules/catalog entries supply checklist, gap topics, and exercises. It is not a hiring model trained on this project's data.
 
 Documents are split into passages of up to 65 words. The model tokenizer's context window still applies; unusually token-dense passages may be truncated by the tokenizer. A maximum of 180 passages per input bounds resources; excess inputs are rejected. Batches of eight report progress. A four-minute timeout and explicit cancellation terminate the worker.
@@ -49,7 +53,7 @@ App/model/font hosting providers receive ordinary network metadata. No resume in
 
 ## Deployment and verification
 
-Pages CI builds under Node 24, tests the public engine, and deploys static output. Model weights are not committed; the runtime is built into the artifact, and weights are downloaded from the model host. The actual public URL must pass `scripts/public_browser_check.py`; HTTP 200 or a green build alone does not establish inference success.
+Pages CI builds under Node 24, tests the public engine, prepares verified model/runtime assets, and deploys static output. Model weights are not committed; build-time downloads use the upstream host, while visitors download from Pages. The actual public URL must pass `scripts/public_browser_check.py` and `scripts/public_regression_check.py`; HTTP 200 or a green build alone does not establish inference success.
 
 Primary references:
 

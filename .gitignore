@@ -18,3 +18,5 @@ test-results/
 playwright-report/
 node_modules/
 web/dist/
+web/public/models/
+web/public/runtime/
