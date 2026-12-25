@@ -20,9 +20,10 @@ self.onmessage = async ({data}) => {
       send('status',{message:'Loading MiniLM from this website (about 38 MB including its runtime). First use takes longer; keep this tab open.'});
       extractor=await pipeline('feature-extraction',MODEL.id,{
         revision:MODEL.revision,device:'wasm',dtype:MODEL.dtype,
-        progress_callback:p=>{
-          if(p.status==='progress') send('status',{message:`Loading ${p.file}: ${Math.round(p.progress||0)}%`});
-        },
+        // The 4.3.2 progress callback issues an additional metadata GET when
+        // a compressed response has no Content-Length. Concurrent ONNX GETs
+        // can fail in Chrome's HTTP cache. Keep stage-based loading status
+        // and consume each model response once, without that optional callback.
       });
       // "Loaded" means a real 384D embedding worked, not only a downloaded file.
       const probe=await extractor('Technical resume analysis.',{pooling:'mean',normalize:true});

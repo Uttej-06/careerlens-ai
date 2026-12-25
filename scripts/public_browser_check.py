@@ -27,6 +27,7 @@ with sync_playwright() as p:
     context = browser.new_context(viewport={"width": 1440, "height": 1080})
     page = context.new_page()
     errors, posts, hosts = [], [], set()
+    model_requests, model_failures = [], []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("requestfailed", lambda request: print(
         f"Failed browser request: {request.url}: {request.failure}", flush=True
@@ -37,6 +38,10 @@ with sync_playwright() as p:
     page.on("console", lambda message: print(
         f"Browser {message.type}: {message.text}", flush=True
     ) if message.type in {"error", "warning"} else None)
+    context.on("request", lambda request: model_requests.append(request.url)
+               if request.url.endswith("/onnx/model_quantized.onnx") else None)
+    context.on("requestfailed", lambda request: model_failures.append(request.failure)
+               if "/models/" in request.url or "/runtime/" in request.url else None)
     page.on(
         "request",
         lambda request: (
@@ -71,6 +76,9 @@ with sync_playwright() as p:
         expect(page.get_by_role("heading", name="Your next improvements")).to_be_visible()
         expect(page.locator(".evidence")).to_have_count(6)
         record(f"Parsed and reviewed {filename}")
+    assert len(model_requests) == 1, f"Expected one cold model download, got {len(model_requests)}"
+    assert not model_failures, f"Failed model downloads: {model_failures}"
+    record("Cold model load makes one ONNX request with no failed model/runtime downloads")
     page.screenshot(path=str(SCREENSHOTS / f"{TAG}-resume.png"), full_page=True)
 
     nav("Job Matcher")
